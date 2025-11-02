@@ -34,7 +34,34 @@ public class CategoryController: ControllerBase {
             id = category.Id
         }, category);
 }
-    
+    [HttpPut("{id}")]
+    public IActionResult UpdateCategory(int ID, Category upcat) {
+        if (ID!=upcat.Id) {
+            return BadRequest();
+        }
+        var existCat = catnddatbas.Category.Find(ID);
+        if (existCat==null) {
+            return NotFound();
+        }
+        existCat.Name = upcat.Name;
+        existCat.BirthDate = upcat.BirthDate;
+        catnddatbas.SaveChanges();
+        return NoContent();
+    }
+    [HttpDelete("{id}")]
+    public IActionResult DeleteCategory(int ID) {
+        var findObject = catnddatbas.Category.Find(ID);
+        if (findObject == null) {
+            return NotFound();
+        }
+        catnddatbas.Category.Remove(findObject);
+        catnddatbas.SaveChanges();
+        return NoContent();
+
+    }
+
 }
+
+
 
 
